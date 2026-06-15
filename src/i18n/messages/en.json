@@ -1,0 +1,59 @@
+{
+  "common": {
+    "siteName": "LoanPilot AI",
+    "tagline": "Find the Right Loan in Minutes with AI",
+    "checkEligibility": "Check Eligibility Now",
+    "talkToAdvisor": "Talk to AI Advisor"
+  },
+  "nav": {
+    "loanCategories": "Loan categories",
+    "emiCalculator": "EMI Calculator",
+    "howItWorks": "How it works",
+    "faq": "FAQ",
+    "language": "Language"
+  },
+  "footer": {
+    "categoriesHeading": "Loan categories",
+    "companyHeading": "Company",
+    "grievanceHeading": "Grievance officer",
+    "about": "About us",
+    "contact": "Contact",
+    "privacy": "Privacy policy",
+    "terms": "Terms of service",
+    "grievance": "Grievance redressal",
+    "rbiEscalation": "If you are not satisfied with our response, you may escalate your complaint to the RBI through the <link>RBI Complaint Management System</link>.",
+    "copyright": "© {year} {siteName}. All rights reserved."
+  },
+  "legal": {
+    "resultsDisclaimer": "This is an indicative estimate based on the information you provided. It is not a loan approval or sanction. Final eligibility, interest rate and terms are decided by the lender after verification.",
+    "interestRateDisclaimer": "Interest rates shown are illustrative and confirmed by the lender at the time of offer.",
+    "footerDisclosure": "LoanPilot AI is a loan aggregator and Lending Service Provider, not a lender. We may earn a commission from partner lenders. We never charge borrowers a fee."
+  },
+  "results": {
+    "greeting": "Hi {name}, here's your eligibility snapshot",
+    "subheading": "Based on the details you shared, here's an instant, indicative view of your loan eligibility and the lenders most likely to approve you.",
+    "approvalChance": "Estimated approval chance:",
+    "suggestedLoan": "Suggested loan",
+    "suggestedAmount": "Suggested amount",
+    "estimatedEmi": "Estimated EMI",
+    "perMonth": "/ month",
+    "tenure": "Tenure",
+    "months": "months",
+    "indicativeRate": "Indicative interest rate",
+    "scoreBreakdown": "Score breakdown",
+    "lendersMatched": "Lenders matched to your profile",
+    "noLenders": "We couldn't find matching lender offers right now. Our team will reach out with personalised options shortly.",
+    "nextStepTitle": "Want help with the next step?",
+    "nextStepBody": "Chat with our AI advisor for guidance on documents, rates and applying.",
+    "downloadReport": "Download report (PDF)",
+    "sendWhatsapp": "Send summary on WhatsApp",
+    "whatsappSent": "Sent! Check your WhatsApp for the summary.",
+    "documentsTitle": "Your documents",
+    "documentsSubtitle": "Upload these so our team can verify your application faster."
+  },
+  "locale": {
+    "en": "English",
+    "hi": "हिंदी",
+    "mr": "मराठी"
+  }
+}
