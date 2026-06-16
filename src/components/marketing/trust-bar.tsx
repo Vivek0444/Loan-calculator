@@ -1,39 +1,33 @@
-import { Lock, Sparkles, Timer, Users } from "lucide-react";
-import { FadeIn } from "./fade-in";
-
-const TRUST_ITEMS = [
-  {
-    icon: Users,
-    label: "50+ lending partners",
-    note: "(placeholder - partner count grows as agreements are signed)",
-  },
-  {
-    icon: Sparkles,
-    label: "AI powered matching",
-  },
-  {
-    icon: Lock,
-    label: "Secure, encrypted data",
-  },
-  {
-    icon: Timer,
-    label: "Instant eligibility check",
-  },
+const ITEMS = [
+  "₹500 Cr+ loans matched",
+  "50+ lending partners",
+  "Instant AI eligibility check",
+  "100% free for borrowers",
+  "Secure & encrypted",
+  "Personal · Home · Business",
+  "Gold · Education · Car",
+  "2-minute eligibility check",
+  "MSME · Startup · LAP",
+  "Compare 50+ offers",
+  "No hidden fees ever",
+  "RBI-compliant platform",
 ];
 
 export function TrustBar() {
+  const doubled = [...ITEMS, ...ITEMS];
+
   return (
-    <section className="border-y border-border bg-muted/40">
-      <FadeIn>
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-8 sm:px-6 lg:grid-cols-4 lg:px-8">
-          {TRUST_ITEMS.map((item) => (
-            <div key={item.label} className="flex items-center gap-3" title={item.note}>
-              <item.icon className="size-5 shrink-0 text-primary" aria-hidden="true" />
-              <span className="text-sm font-medium text-foreground">{item.label}</span>
-            </div>
-          ))}
-        </div>
-      </FadeIn>
-    </section>
+    <div className="overflow-hidden border-y border-white/[0.06] bg-white/[0.015] py-4">
+      <div className="flex w-max animate-marquee gap-14">
+        {doubled.map((item, i) => (
+          <div key={i} className="flex shrink-0 items-center gap-3">
+            <span className="size-1.5 shrink-0 rounded-full bg-amber-400/70" />
+            <span className="whitespace-nowrap text-sm font-medium text-zinc-500">
+              {item}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }

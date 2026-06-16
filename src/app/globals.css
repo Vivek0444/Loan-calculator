@@ -205,3 +205,61 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ── Marketing dark theme (CRED-inspired) ── */
+.marketing-dark {
+  --background: #050505;
+  --foreground: #fafafa;
+  --card: #0f0f0f;
+  --card-foreground: #fafafa;
+  --popover: #0f0f0f;
+  --popover-foreground: #fafafa;
+  --primary: #f0b429;
+  --primary-foreground: #050505;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #fafafa;
+  --muted: #161616;
+  --muted-foreground: #737373;
+  --accent: #f0b429;
+  --accent-foreground: #050505;
+  --border: rgba(255, 255, 255, 0.07);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: #f0b429;
+}
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@utility animate-marquee {
+  animation: marquee 36s linear infinite;
+}
+@utility animate-marquee-slow {
+  animation: marquee 60s linear infinite;
+}
+
+/* Floating background orbs */
+@keyframes float-orb {
+  0%,100% { transform: translate(0, 0) scale(1); }
+  33%     { transform: translate(40px, -30px) scale(1.08); }
+  66%     { transform: translate(-25px, 18px) scale(0.94); }
+}
+
+@utility animate-orb {
+  animation: float-orb 14s ease-in-out infinite;
+}
+@utility animate-orb-reverse {
+  animation: float-orb 18s ease-in-out infinite reverse;
+}
+
+/* Scroll indicator pulse */
+@keyframes scroll-hint {
+  0%,100% { opacity: 0.3; transform: translateY(0); }
+  50%     { opacity: 0.8; transform: translateY(6px); }
+}
+
+@utility animate-scroll-hint {
+  animation: scroll-hint 2s ease-in-out infinite;
+}

@@ -1,134 +1,159 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { Menu, MessageCircleQuestion, ShieldCheck } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Menu, X } from "lucide-react";
 import { LocaleSwitcher } from "@/components/marketing/locale-switcher";
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-} from "@/components/ui/navigation-menu";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
 import { LOAN_CATEGORIES, SITE } from "@/config/site";
+
+const NAV = [
+  { href: "/#loan-categories", label: "Loans" },
+  { href: "/#how-it-works",   label: "How it works" },
+  { href: "/calculators/emi-calculator", label: "EMI Calculator" },
+  { href: "/#faq",            label: "FAQ" },
+];
 
 export function SiteHeader() {
   const t = useTranslations("common");
-  const tNav = useTranslations("nav");
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
-  const SECONDARY_LINKS = [
-    { href: "/calculators/emi-calculator", label: tNav("emiCalculator") },
-    { href: "/#how-it-works", label: tNav("howItWorks") },
-    { href: "/#faq", label: tNav("faq") },
-  ];
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 48);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  /* Lock body scroll when mobile menu open */
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2 font-heading text-lg font-bold">
-          <ShieldCheck className="size-6 text-primary" aria-hidden="true" />
-          <span>{SITE.name}</span>
-        </Link>
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+          scrolled
+            ? "bg-black/85 backdrop-blur-2xl border-b border-white/[0.06] shadow-[0_1px_0_rgba(255,255,255,0.04)]"
+            : "bg-transparent"
+        }`}
+      >
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-2 font-bold text-white text-[17px] tracking-tight">
+            <span className="text-amber-400 text-xl leading-none">◆</span>
+            {SITE.name}
+          </Link>
 
-        <nav className="hidden lg:block" aria-label="Main">
-          <NavigationMenu>
-            <NavigationMenuList>
-              <NavigationMenuItem>
-                <NavigationMenuTrigger>{tNav("loanCategories")}</NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <ul className="grid w-[480px] grid-cols-2 gap-1 p-2">
-                    {LOAN_CATEGORIES.map((category) => (
-                      <li key={category.slug}>
-                        <NavigationMenuLink
-                          render={<Link href={`/loans/${category.slug}`} />}
-                        >
-                          <div>
-                            <p className="font-medium text-foreground">{category.name}</p>
-                            <p className="text-xs text-muted-foreground">
-                              {category.shortDescription}
-                            </p>
-                          </div>
-                        </NavigationMenuLink>
-                      </li>
-                    ))}
-                  </ul>
-                </NavigationMenuContent>
-              </NavigationMenuItem>
-              {SECONDARY_LINKS.map((link) => (
-                <NavigationMenuItem key={link.href}>
-                  <NavigationMenuLink render={<Link href={link.href} />}>
-                    {link.label}
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
-              ))}
-            </NavigationMenuList>
-          </NavigationMenu>
-        </nav>
+          {/* Desktop nav */}
+          <nav className="hidden lg:flex items-center gap-7">
+            {NAV.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-sm text-zinc-400 hover:text-white transition-colors duration-150"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
-          <LocaleSwitcher />
-          <Button variant="outline" render={<Link href="/advisor" />}>
-            <MessageCircleQuestion />
-            {t("talkToAdvisor")}
-          </Button>
-          <Button render={<Link href="/apply" />}>{t("checkEligibility")}</Button>
+          {/* Desktop actions */}
+          <div className="hidden lg:flex items-center gap-4">
+            <LocaleSwitcher />
+            <Link
+              href="/advisor"
+              className="text-sm text-zinc-400 hover:text-white transition-colors px-2 py-1"
+            >
+              {t("talkToAdvisor")}
+            </Link>
+            <Link
+              href="/apply"
+              className="rounded-full bg-amber-400 px-5 py-2 text-sm font-semibold text-black transition-all duration-200 hover:bg-amber-300 hover:scale-[1.04] active:scale-[0.98]"
+            >
+              {t("checkEligibility")}
+            </Link>
+          </div>
+
+          {/* Mobile hamburger */}
+          <button
+            className="lg:hidden rounded-lg p-2 text-zinc-400 hover:text-white transition-colors"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle menu"
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
         </div>
+      </header>
 
-        <Sheet>
-          <SheetTrigger render={<Button variant="ghost" size="icon" aria-label="Open menu" />}>
-            <Menu />
-          </SheetTrigger>
-          <SheetContent side="right" className="w-full sm:max-w-sm">
-            <SheetHeader>
-              <SheetTitle>{SITE.name}</SheetTitle>
-            </SheetHeader>
-            <nav className="flex flex-col gap-1 px-4" aria-label="Mobile">
-              <div className="mt-2 mb-1">
-                <LocaleSwitcher />
-              </div>
-              <p className="mt-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                {tNav("loanCategories")}
+      {/* Mobile menu overlay */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            key="mobile-menu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-40 bg-black/95 backdrop-blur-2xl lg:hidden flex flex-col pt-16"
+          >
+            <nav className="flex flex-col gap-1 px-6 py-8">
+              <p className="mb-3 text-[10px] font-semibold tracking-[0.15em] text-zinc-600 uppercase">
+                Navigate
               </p>
-              {LOAN_CATEGORIES.map((category) => (
-                <Link
-                  key={category.slug}
-                  href={`/loans/${category.slug}`}
-                  className="rounded-md px-2 py-2 text-sm hover:bg-muted"
-                >
-                  {category.name}
-                </Link>
-              ))}
-              <div className="my-2 h-px bg-border" />
-              {SECONDARY_LINKS.map((link) => (
+              {NAV.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="rounded-md px-2 py-2 text-sm hover:bg-muted"
+                  onClick={() => setOpen(false)}
+                  className="rounded-lg px-3 py-3 text-base font-medium text-zinc-300 hover:bg-white/5 hover:text-white transition-colors"
                 >
                   {link.label}
                 </Link>
               ))}
+
+              <div className="my-4 h-px bg-white/[0.06]" />
+
+              <p className="mb-3 text-[10px] font-semibold tracking-[0.15em] text-zinc-600 uppercase">
+                Loan types
+              </p>
+              {LOAN_CATEGORIES.slice(0, 6).map((cat) => (
+                <Link
+                  key={cat.slug}
+                  href={`/loans/${cat.slug}`}
+                  onClick={() => setOpen(false)}
+                  className="rounded-lg px-3 py-2 text-sm text-zinc-500 hover:bg-white/5 hover:text-white transition-colors"
+                >
+                  {cat.name}
+                </Link>
+              ))}
+
+              <div className="mt-8 flex flex-col gap-3">
+                <div className="px-1">
+                  <LocaleSwitcher />
+                </div>
+                <Link
+                  href="/advisor"
+                  onClick={() => setOpen(false)}
+                  className="w-full rounded-xl border border-white/10 bg-white/5 py-3 text-center text-sm font-medium text-white"
+                >
+                  {t("talkToAdvisor")}
+                </Link>
+                <Link
+                  href="/apply"
+                  onClick={() => setOpen(false)}
+                  className="w-full rounded-xl bg-amber-400 py-3 text-center text-sm font-semibold text-black"
+                >
+                  {t("checkEligibility")}
+                </Link>
+              </div>
             </nav>
-            <div className="mt-auto flex flex-col gap-2 p-4">
-              <Button variant="outline" render={<Link href="/advisor" />}>
-                <MessageCircleQuestion />
-                {t("talkToAdvisor")}
-              </Button>
-              <Button render={<Link href="/apply" />}>{t("checkEligibility")}</Button>
-            </div>
-          </SheetContent>
-        </Sheet>
-      </div>
-    </header>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
