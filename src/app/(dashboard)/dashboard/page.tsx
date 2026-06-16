@@ -4,8 +4,10 @@ import { ArrowRight, Gauge, TrendingUp, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { LeadStatusChart } from "@/components/dashboard/lead-status-chart";
+import { ExcelExportButton } from "@/components/dashboard/excel-export-button";
 import { SITE } from "@/config/site";
 import { getDashboardAnalytics } from "@/lib/dashboard/analytics";
+import { getStaffSession } from "@/lib/auth/session";
 
 export const metadata: Metadata = {
   title: `Dashboard | ${SITE.name}`,
@@ -27,7 +29,10 @@ function formatDate(value: string): string {
 }
 
 export default async function DashboardOverviewPage() {
-  const analytics = await getDashboardAnalytics();
+  const [analytics, session] = await Promise.all([
+    getDashboardAnalytics(),
+    getStaffSession(),
+  ]);
   const conversionRate =
     analytics.totalLeads > 0
       ? Math.round((analytics.leadsWithEligibility / analytics.totalLeads) * 100)
@@ -35,11 +40,14 @@ export default async function DashboardOverviewPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-h2 text-foreground">Overview</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          A snapshot of leads, eligibility checks and approval bands.
-        </p>
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-h2 text-foreground">Overview</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            A snapshot of leads, eligibility checks and approval bands.
+          </p>
+        </div>
+        {session?.role === "admin" && <ExcelExportButton />}
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
